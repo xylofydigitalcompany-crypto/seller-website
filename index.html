@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEarn Seller Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Material Icons Round -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+  <!-- App stylesheet -->
+  <link rel="stylesheet" href="Seller-style.css" />
+</head>
+<body>
+
+ <!-- ============ AUTH OVERLAY ============ -->
+  <div id="authOverlay" class="auth-overlay">
+
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="auth-card">
+      <div class="auth-brand">
+        <span class="material-icons-round auth-brand-icon">storefront</span>
+        <h1 class="auth-brand-name">ShopEarn</h1>
+        <p class="auth-brand-tagline">Seller Dashboard</p>
+      </div>
+
+      <h2 class="auth-view-title">Log in</h2>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <div class="input-icon-field">
+            <span class="material-icons-round input-icon">mail_outline</span>
+            <input type="email" id="loginEmail" name="email" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-icon-field password-field">
+            <span class="material-icons-round input-icon">lock_outline</span>
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" required />
+            <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Show password">
+              <span class="material-icons-round">visibility</span>
+            </button>
+          </div>
+        </div>
+        <div class="auth-form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="loginRemember" />
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="auth-inline-link" id="forgotPasswordLink">Forgot password?</button>
+        </div>
+        <p id="loginError" class="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+          <span class="btn-label">Log in</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        New seller? <button type="button" class="auth-switch-link" id="showRegisterLink">Create an account</button>
+      </p>
+    </div>
+
+    <!-- REGISTER VIEW -->
+    <div id="registerView" class="auth-card" hidden>
+      <div class="auth-brand">
+        <span class="material-icons-round auth-brand-icon">storefront</span>
+        <h1 class="auth-brand-name">ShopEarn</h1>
+        <p class="auth-brand-tagline">Seller Dashboard</p>
+      </div>
+
+      <h2 class="auth-view-title">Register</h2>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="registerShopName">Shop name</label>
+          <input type="text" id="registerShopName" name="shopName" autocomplete="organization" required />
+        </div>
+        <div class="form-group">
+          <label for="registerPhone">Phone number</label>
+          <input type="tel" id="registerPhone" name="phone" autocomplete="tel" required />
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" name="email" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerCnicNumber">CNIC number</label>
+          <input type="text" id="registerCnicNumber" name="cnicNumber" placeholder="42101-1234567-1" required />
+        </div>
+        <div class="form-group">
+          <label for="registerCnicExpiry">CNIC expiry date</label>
+          <input type="date" id="registerCnicExpiry" name="cnicExpiry" required />
+        </div>
+        <div class="form-group">
+          <label for="registerCnicPhoto">CNIC photo</label>
+          <input type="file" id="registerCnicPhoto" name="cnicPhoto" accept="image/*" required />
+          <img id="registerCnicPreview" class="image-preview" hidden />
+        </div>
+
+        <div class="form-group">
+          <label for="registerBankAccountTitle">Bank account title (name)</label>
+          <input type="text" id="registerBankAccountTitle" name="bankAccountTitle" required />
+        </div>
+        <div class="form-group">
+          <label for="registerBankAccountNumber">Bank account number / IBAN</label>
+          <input type="text" id="registerBankAccountNumber" name="bankAccountNumber" required />
+        </div>
+
+        <div class="form-group">
+          <label for="registerAddress">Shop / Pickup address</label>
+          <input type="text" id="registerAddress" name="address" placeholder="House / Street, Area" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="registerCity">City</label>
+            <input type="text" id="registerCity" name="city" required />
+          </div>
+          <div class="form-group">
+            <label for="registerPostal">Postal code</label>
+            <input type="text" id="registerPostal" name="postal" placeholder="Optional" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <div class="input-icon-field password-field">
+            <span class="material-icons-round input-icon">lock_outline</span>
+            <input type="password" id="registerPassword" name="password" autocomplete="new-password" required minlength="6" />
+            <button type="button" class="password-toggle-btn" data-target="registerPassword" aria-label="Show password">
+              <span class="material-icons-round">visibility</span>
+            </button>
+          </div>
+          <span class="field-hint">At least 6 characters</span>
+        </div>
+        <p id="registerError" class="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="registerSubmitBtn">
+          <span class="btn-label">Create account</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <button type="button" class="auth-switch-link" id="showLoginLink">Log in</button>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ============ PENDING VERIFICATION OVERLAY ============ -->
+  <div id="pendingOverlay" class="auth-overlay" hidden>
+    <div class="auth-card pending-card">
+      <div class="auth-brand">
+        <span class="material-icons-round auth-brand-icon">storefront</span>
+        <h1 class="auth-brand-name">ShopEarn</h1>
+        <p class="auth-brand-tagline">Seller Dashboard</p>
+      </div>
+
+      <div class="pending-icon">
+        <span class="material-icons-round">hourglass_top</span>
+      </div>
+      <h2 class="auth-view-title">Your account is under review</h2>
+      <p class="pending-text">
+        Thanks for registering, <strong id="pendingShopName">Seller</strong>! Our team is verifying
+        your shop details (CNIC, bank account, and contact info). This usually takes up to
+        <strong>24 hours</strong>. You'll get full access to add products, manage orders, and
+        request payouts as soon as you're approved.
+      </p>
+      <p class="pending-subtext">No action needed — just check back later or refresh this page.</p>
+      <button type="button" id="pendingLogoutBtn" class="btn btn-secondary btn-block">
+        <span class="material-icons-round">logout</span>
+        Log out
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ APP SHELL ============ -->
+  <div id="app" class="app-shell" hidden>
+
+    <!-- Sidebar scrim (mobile) -->
+    <div id="sidebarScrim" class="sidebar-scrim"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="material-icons-round sidebar-brand-icon">storefront</span>
+        <span class="sidebar-brand-name">ShopEarn</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="dashboard">
+          <span class="material-icons-round">dashboard</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-section="products">
+          <span class="material-icons-round">inventory_2</span>
+          <span>My Products</span>
+        </button>
+        <button type="button" class="nav-item" data-section="orders">
+          <span class="material-icons-round">receipt_long</span>
+          <span>Orders</span>
+        </button>
+        <button type="button" class="nav-item" data-section="earnings">
+          <span class="material-icons-round">payments</span>
+          <span>Earnings</span>
+        </button>
+        <button type="button" class="nav-item" data-section="decor">
+          <span class="material-icons-round">palette</span>
+          <span>Store Decor</span>
+        </button>
+        <button type="button" class="nav-item" data-section="preview">
+          <span class="material-icons-round">visibility</span>
+          <span>Store Preview</span>
+        </button>
+        <button type="button" class="nav-item" data-section="reviews">
+          <span class="material-icons-round">reviews</span>
+          <span>Reviews &amp; Q&amp;A</span>
+        </button>
+        <button type="button" class="nav-item" data-section="profile">
+          <span class="material-icons-round">person</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <button type="button" id="logoutBtn" class="sidebar-logout">
+        <span class="material-icons-round">logout</span>
+        <span>Log out</span>
+      </button>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-area">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+          <span class="material-icons-round">menu</span>
+        </button>
+
+        <h2 id="sectionTitle" class="topbar-title">Dashboard</h2>
+
+        <div class="topbar-seller-info">
+          <button type="button" id="notifBellBtn" class="notif-bell-btn" title="Notifications">
+            <span class="material-icons-round">notifications</span>
+            <span id="notifBellBadge" class="notif-bell-badge" hidden>0</span>
+          </button>
+          <div id="notifDropdown" class="notif-dropdown" hidden>
+            <div class="notif-dropdown-header"><h4>Notifications</h4></div>
+            <div id="notifDropdownList" class="notif-dropdown-list"></div>
+          </div>
+          <span id="shopNameDisplay" class="shop-name-display"></span>
+          <span id="verifiedBadge" class="verified-badge" hidden>
+            <span class="material-icons-round">verified</span>
+            Verified
+          </span>
+        </div>
+      </header>
+
+      <!-- Content sections -->
+      <main class="content">
+
+        <!-- DASHBOARD -->
+        <section id="section-dashboard" class="page-section active" data-section-panel="dashboard">
+          <div class="stat-cards">
+            <div class="stat-card" data-stat="productsListed">
+              <span class="material-icons-round stat-icon">inventory_2</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="productsListed">0</span>
+                <span class="stat-label">Products Listed</span>
+              </div>
+            </div>
+            <div class="stat-card" data-stat="openOrders">
+              <span class="material-icons-round stat-icon">local_shipping</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="openOrders">0</span>
+                <span class="stat-label">Open Orders</span>
+              </div>
+            </div>
+            <div class="stat-card" data-stat="totalSales">
+              <span class="material-icons-round stat-icon">trending_up</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="totalSales">$0</span>
+                <span class="stat-label">Total Sales</span>
+              </div>
+            </div>
+            <div class="stat-card" data-stat="pendingPayout">
+              <span class="material-icons-round stat-icon">account_balance_wallet</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="pendingPayout">$0</span>
+                <span class="stat-label">Pending Payout</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recent Orders</h3>
+            </div>
+            <div id="recentOrdersList" class="recent-orders-list"></div>
+          </div>
+        </section>
+
+        <!-- MY PRODUCTS -->
+        <section id="section-products" class="page-section" data-section-panel="products">
+          <div class="section-actions">
+            <button type="button" id="addProductBtn" class="btn btn-primary">
+              <span class="material-icons-round">add</span>
+              Add Product
+            </button>
+          </div>
+
+          <div id="productsGrid" class="products-grid"></div>
+          <p id="productsEmpty" class="empty-state" hidden>You haven't listed any products yet.</p>
+        </section>
+
+        <!-- ORDERS -->
+        <section id="section-orders" class="page-section" data-section-panel="orders">
+          <div id="orderCategoriesScroll" class="order-categories-scroll"></div>
+          <div id="ordersList" class="orders-list"></div>
+          <p id="ordersEmpty" class="empty-state" hidden>You don't have any orders yet.</p>
+        </section>
+
+        <!-- EARNINGS -->
+        <section id="section-earnings" class="page-section" data-section-panel="earnings">
+          <div class="stat-cards">
+            <div class="stat-card" data-stat="earningsTotalSales">
+              <span class="material-icons-round stat-icon">trending_up</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="earningsTotalSales">$0</span>
+                <span class="stat-label">Total Sales</span>
+              </div>
+            </div>
+            <div class="stat-card" data-stat="alreadyPaidOut">
+              <span class="material-icons-round stat-icon">check_circle</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="alreadyPaidOut">$0</span>
+                <span class="stat-label">Already Paid Out</span>
+              </div>
+            </div>
+            <div class="stat-card" data-stat="availableBalance">
+              <span class="material-icons-round stat-icon">account_balance_wallet</span>
+              <div class="stat-info">
+                <span class="stat-value" data-value="availableBalance">$0</span>
+                <span class="stat-label">Available Balance</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-actions">
+            <button type="button" id="requestPayoutBtn" class="btn btn-primary">
+              <span class="material-icons-round">payments</span>
+              Request Payout
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Payout History</h3>
+            </div>
+            <div id="payoutHistoryList" class="payout-history-list"></div>
+          </div>
+        </section>
+
+        <!-- STORE DECOR -->
+        <section id="section-decor" class="page-section" data-section-panel="decor">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Step 1 · Choose Your Store Theme</h3>
+            </div>
+            <div id="themeGrid" class="theme-grid"></div>
+          </div>
+
+          <div id="designEditorWrap">
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Shop Logo</h3>
+              </div>
+              <div class="logo-upload-row">
+                <div class="logo-upload-box" id="logoUploadBox">
+                  <img id="logoPreviewImg" class="logo-preview-img" hidden />
+                  <button type="button" class="upload-plus-btn" id="logoPlusBtn" title="Add logo">
+                    <span class="material-icons-round">add</span>
+                  </button>
+                </div>
+                <input type="file" id="logoFileInput" accept="image/*" hidden />
+                <p class="muted-note">Square image works best (min 200×200px)</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Hero Banner (Shop Cover)</h3>
+                <span class="muted-note">This is the big banner shown at the top of your shop</span>
+              </div>
+              <div class="cover-upload-box" id="coverUploadBox">
+                <img id="coverPreviewImg" class="cover-preview-img" hidden />
+                <button type="button" class="upload-plus-btn upload-plus-btn--cover" id="coverPlusBtn" title="Add hero banner">
+                  <span class="material-icons-round">add</span>
+                </button>
+              </div>
+              <input type="file" id="coverFileInput" accept="image/*" hidden />
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Featured Products</h3>
+                <span class="muted-note">Choose up to 5 products to highlight in your store</span>
+              </div>
+              <div id="featuredSlotsGrid" class="featured-slots-grid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Additional Promotional Banners</h3>
+              </div>
+              <div class="section-actions" style="padding: 16px 20px 0;">
+                <label for="bannerFileInput" class="btn btn-secondary">
+                  <span class="material-icons-round">upload</span>
+                  Upload Banner
+                </label>
+                <input type="file" id="bannerFileInput" accept="image/*" hidden />
+              </div>
+              <div id="bannerList" class="banner-list"></div>
+              <p id="bannerEmpty" class="empty-state" hidden>No banners uploaded yet. Add one to promote a sale or a featured product.</p>
+            </div>
+
+            <div class="section-actions" style="padding: 4px 0 20px;">
+              <button type="button" id="saveDecorBtn" class="btn btn-primary">
+                <span class="material-icons-round">save</span>
+                Save Store Decor
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- STORE PREVIEW -->
+        <section id="section-preview" class="page-section" data-section-panel="preview">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Live Preview</h3>
+              <span class="muted-note">This is how your store banners &amp; theme will look to shoppers</span>
+            </div>
+            <div id="storePreviewFrame" class="store-preview-frame"></div>
+          </div>
+        </section>
+
+        <!-- REVIEWS & Q&A -->
+        <section id="section-reviews" class="page-section" data-section-panel="reviews">
+          <div class="stat-cards" style="grid-template-columns:repeat(3,1fr)">
+            <div class="stat-card">
+              <span class="material-icons-round stat-icon">star</span>
+              <div class="stat-info">
+                <span class="stat-value" id="sellerAvgRatingValue">—</span>
+                <span class="stat-label">Store Rating</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="material-icons-round stat-icon">rate_review</span>
+              <div class="stat-info">
+                <span class="stat-value" id="sellerReviewCountValue">0</span>
+                <span class="stat-label">Total Reviews</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="material-icons-round stat-icon">help</span>
+              <div class="stat-info">
+                <span class="stat-value" id="sellerPendingQuestionsValue">0</span>
+                <span class="stat-label">Unanswered Questions</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-bottom:18px">
+            <button type="button" class="btn-primary-sm-tab active" data-reviews-tab="reviews">
+              <span class="material-icons-round" style="font-size:16px">reviews</span> Reviews
+            </button>
+            <button type="button" class="btn-primary-sm-tab" data-reviews-tab="questions">
+              <span class="material-icons-round" style="font-size:16px">help</span> Questions
+            </button>
+          </div>
+
+          <div id="reviewsTabPanel">
+            <div id="sellerReviewsList" class="seller-reviews-list"></div>
+            <p id="sellerReviewsEmpty" class="empty-state" hidden>No reviews yet. Once buyers rate your products, they'll show up here.</p>
+          </div>
+
+          <div id="questionsTabPanel" hidden>
+            <div id="sellerQuestionsList" class="seller-questions-list"></div>
+            <p id="sellerQuestionsEmpty" class="empty-state" hidden>No questions yet.</p>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="section-profile" class="page-section" data-section-panel="profile">
+          <div class="panel">
+            <form id="profileForm" class="profile-form" novalidate>
+              <div class="form-group">
+                <label for="profileShopName">Shop name</label>
+                <input type="text" id="profileShopName" name="shopName" required />
+              </div>
+              <div class="form-group">
+                <label for="profilePhone">Phone number</label>
+                <input type="tel" id="profilePhone" name="phone" required />
+              </div>
+              <div class="form-group">
+                <label for="profileEmail">Email</label>
+                <input type="email" id="profileEmail" name="email" readonly disabled />
+              </div>
+              <div class="form-group">
+                <label for="profileVerificationStatus">Verification status</label>
+                <input type="text" id="profileVerificationStatus" name="verificationStatus" readonly disabled />
+              </div>
+              <button type="submit" class="btn btn-primary" id="profileSaveBtn">Save Changes</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ PRODUCT ADD/EDIT MODAL ============ -->
+  <div id="productModal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Product</h3>
+        <button type="button" class="modal-close" id="productModalCloseBtn" aria-label="Close">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+
+      <form id="productForm" class="product-form" novalidate>
+        <input type="hidden" id="productId" name="productId" />
+
+        <div class="form-group">
+          <label for="productName">Product name</label>
+          <input type="text" id="productName" name="name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="productDescription">Description</label>
+          <textarea id="productDescription" name="description" rows="4"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="productPrice">Price</label>
+            <input type="number" id="productPrice" name="price" min="0" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="productStock">Stock</label>
+            <input type="number" id="productStock" name="stock" min="0" step="1" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Earnings Breakdown</label>
+          <div class="earning-breakdown" id="earningBreakdown">
+            <div class="breakdown-row">
+              <span>Product price</span>
+              <span id="breakdownPrice">$0.00</span>
+            </div>
+            <div class="breakdown-row breakdown-row--fee">
+              <span>ShopEarn platform fee (30%)</span>
+              <span id="breakdownFee">-$0.00</span>
+            </div>
+            <div class="breakdown-row breakdown-row--total">
+              <span>You earn per sale (70%)</span>
+              <span id="breakdownEarning">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Category <span style="color:var(--rust)">*</span></label>
+          <input type="text" id="productCategory" name="category" list="categoryList" placeholder="e.g. Shoes, Electronics, Beauty" required />
+          <datalist id="categoryList"></datalist>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="productFeatured" />
+            <span>Feature this product in my shop</span>
+          </label>
+          <span class="field-hint" id="productFeaturedNote">Featured products can also be highlighted on your shop page (max 5).</span>
+        </div>
+
+        <div class="form-group">
+          <label for="productImageFile">Product photos (up to 6)</label>
+          <input type="file" id="productImageFile" name="imageFile" accept="image/*" multiple />
+          <div id="productImagePreviewGrid" class="product-image-preview-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="productVideoFile">Product video (optional)</label>
+          <input type="file" id="productVideoFile" name="videoFile" accept="video/*" />
+          <video id="productVideoPreview" class="video-preview" controls hidden></video>
+          <button type="button" id="productVideoRemoveBtn" class="btn btn-secondary btn-sm" hidden style="margin-top:8px">Remove video</button>
+          <span class="field-hint">Keep it short (under 30s) — video uploads use much more of your free Cloudinary quota than photos.</span>
+        </div>
+
+        <!-- Added: this element was referenced by seller-app.js but never existed in the HTML,
+             so product form validation errors had nowhere to be shown. -->
+        <p id="productFormError" class="form-error" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" id="productDeleteBtn" class="btn btn-danger" hidden>Delete</button>
+          <div class="modal-actions-right">
+            <button type="button" id="productCancelBtn" class="btn btn-secondary" data-close-product-modal>Cancel</button>
+            <button type="submit" id="productSaveBtn" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ FEATURED PRODUCT PICKER MODAL ============ -->
+  <div id="featuredPickerModal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Choose a Featured Product</h3>
+        <button type="button" class="modal-close" id="featuredPickerCloseBtn" aria-label="Close">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+      <div class="featured-picker-list" id="featuredPickerList"></div>
+    </div>
+  </div>
+
+  <!-- ============ CANCEL ORDER MODAL ============ -->
+  <div id="cancelOrderModal" class="modal-overlay cancel-modal-overlay" hidden>
+    <div class="modal-card cancel-modal-card">
+      <div class="cancel-modal-header">
+        <div class="cancel-modal-icon">
+          <span class="material-icons-round">report_problem</span>
+        </div>
+        <h3>Cancel this order?</h3>
+        <p class="cancel-modal-sub">Please tell the buyer why this item is being cancelled.</p>
+        <button type="button" class="modal-close cancel-modal-close" id="cancelOrderCloseBtn" aria-label="Close">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+
+      <form id="cancelOrderForm" class="cancel-modal-body">
+        <div class="cancel-reason-list">
+          <label class="cancel-reason-option">
+            <input type="radio" name="cancelReason" value="Out of stock" />
+            <span class="cancel-reason-radio"></span>
+            <span class="cancel-reason-text">Out of stock</span>
+          </label>
+          <label class="cancel-reason-option">
+            <input type="radio" name="cancelReason" value="Unable to deliver to this location" />
+            <span class="cancel-reason-radio"></span>
+            <span class="cancel-reason-text">Unable to deliver to this location</span>
+          </label>
+          <label class="cancel-reason-option">
+            <input type="radio" name="cancelReason" value="Buyer requested cancellation" />
+            <span class="cancel-reason-radio"></span>
+            <span class="cancel-reason-text">Buyer requested cancellation</span>
+          </label>
+          <label class="cancel-reason-option">
+            <input type="radio" name="cancelReason" value="other" id="cancelReasonOtherRadio" />
+            <span class="cancel-reason-radio"></span>
+            <span class="cancel-reason-text">Other</span>
+          </label>
+        </div>
+
+        <div class="cancel-reason-other-wrap" id="cancelReasonOtherWrap" hidden>
+          <textarea id="cancelReasonOtherText" rows="3" placeholder="Type the reason for cancelling this order…" maxlength="300"></textarea>
+        </div>
+
+        <p id="cancelOrderError" class="form-error" hidden></p>
+
+        <div class="cancel-modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelOrderBackBtn">Never mind</button>
+          <button type="submit" class="btn cancel-modal-confirm-btn" id="cancelOrderConfirmBtn">
+            <span class="btn-label">Confirm Cancellation</span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- Firebase compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+<script src="Seller-app.js"></script>
+</body>
+</html>
